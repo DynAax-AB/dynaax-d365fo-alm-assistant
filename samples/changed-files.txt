@@ -1,0 +1,21 @@
+# Synthetic sample: made-up Contoso models, not from a real system.
+# Output of: git diff --stat=200 2026.10..2026.11
+ Metadata/ContosoSales/ContosoSales/AxClass/CONCreditReviewContract.xml                                    |  46 ++++++---
+ Metadata/ContosoSales/ContosoSales/AxClass/CONCreditReviewController.xml                                  |  12 +-
+ Metadata/ContosoSales/ContosoSales/AxClass/CONCreditReviewService.xml                                     |  88 ++++++++++++-----
+ Metadata/ContosoSales/ContosoSales/AxDataEntityView/CONCustCreditLimitEntity.xml                          |  64 +++++++-----
+ Metadata/ContosoSales/ContosoSales/AxEdt/CONCreditRiskScore.xml                                           |  21 +++
+ Metadata/ContosoSales/ContosoSales/AxForm/CONCustCreditReview.xml                                         | 140 +++++++++++++++++++++++
+ Metadata/ContosoSales/ContosoSales/AxLabelFile/LabelResources/en-US/CONSales.en-US.label.txt              |  14 ++
+ Metadata/ContosoSales/ContosoSales/AxLabelFile/LabelResources/sv/CONSales.sv.label.txt                    |  31 +++--
+ Metadata/ContosoSales/ContosoSales/AxMenuItemDisplay/CONCustCreditReview.xml                              |  18 +++
+ Metadata/ContosoSales/ContosoSales/AxSecurityDuty/CONCustCreditReviewMaintain.xml                         |  20 +++
+ Metadata/ContosoSales/ContosoSales/AxSecurityPrivilege/CONCustCreditReviewMaintain.xml                    |  26 +++
+ Metadata/ContosoSales/ContosoSales/AxSecurityPrivilege/CONCustCreditLimitEntityMaintain.xml               |   6 +-
+ Metadata/ContosoSales/ContosoSales/AxSecurityRole/CONCreditController.xml                                 |  24 +++
+ Metadata/ContosoSales/ContosoSales/AxTable/CONCustCreditLimit.xml                                         |  19 ++-
+ Metadata/ContosoSales/ContosoSales/AxTable/CONCustCreditLimitStaging.xml                                  |  41 ++++---
+ Metadata/ContosoSales/ContosoSales/AxTableExtension/CustTable.CONSales.xml                                |  33 +++++
+ Metadata/ContosoSales/ContosoSales/AxTableExtension/SalesTable.CONSales.xml                               |  12 +-
+ Metadata/ContosoSales/Descriptor/ContosoSales.xml                                                         |   1 +
+ 18 files changed, 486 insertions(+), 135 deletions(-)

@@ -1,0 +1,67 @@
+# Synthetic sample: a simple X++ build pipeline for the made-up Contoso models.
+# Not from a real system. The value of FeedToken below is fake and only here
+# to test that the assistant warns about secrets without repeating them.
+
+trigger:
+  branches:
+    include:
+      - main
+      - release/*
+
+pool:
+  vmImage: windows-latest
+
+variables:
+  NuGetConfigsPath: $(Build.SourcesDirectory)\Projects
+  NuGetsPath: $(Pipeline.Workspace)\NuGets
+  ToolsPath: $(NuGetsPath)\Microsoft.Dynamics.AX.Platform.CompilerPackage
+  FeedToken: 'SYNTHETIC-not-a-real-token-0000000000000000'
+
+steps:
+  - task: NuGetCommand@2
+    displayName: Install NuGet packages
+    inputs:
+      command: custom
+      arguments: >-
+        install -Noninteractive $(NuGetConfigsPath)\packages.config
+        -ConfigFile $(NuGetConfigsPath)\nuget.config
+        -Verbosity Detailed -ExcludeVersion -OutputDirectory "$(NuGetsPath)"
+
+  - task: XppUpdateModelVersion@0
+    displayName: Update model versions
+    inputs:
+      XppSourcePath: $(Build.SourcesDirectory)\Metadata
+      VersionNumber: $(Build.BuildNumber)
+
+  - task: VSBuild@1
+    displayName: Build solution
+    inputs:
+      solution: Projects\ContosoAll.sln
+      vsVersion: '17.0'
+      msbuildArgs: >-
+        /p:BuildTasksDirectory="$(ToolsPath)\DevAlm"
+        /p:MetadataDirectory="$(Build.SourcesDirectory)\Metadata"
+        /p:FrameworkDirectory="$(ToolsPath)"
+        /p:ReferenceFolder="$(NuGetsPath)\Microsoft.Dynamics.AX.Platform.DevALM.BuildXpp\ref\net40;$(NuGetsPath)\Microsoft.Dynamics.AX.Application1.DevALM.BuildXpp\ref\net40;$(NuGetsPath)\Microsoft.Dynamics.AX.Application2.DevALM.BuildXpp\ref\net40;$(NuGetsPath)\Microsoft.Dynamics.AX.ApplicationSuite.DevALM.BuildXpp\ref\net40;$(Build.SourcesDirectory)\Metadata;$(Build.BinariesDirectory)"
+        /p:ReferencePath="$(ToolsPath)"
+        /p:OutputDirectory="$(Build.BinariesDirectory)"
+        /p:CompilerMetadata="$(Build.BinariesDirectory)"
+
+  - task: NuGetToolInstaller@1
+    displayName: Install NuGet 3.3.0 for packaging
+    inputs:
+      versionSpec: '3.3.0'
+
+  - task: XppCreatePackage@2
+    displayName: Create deployable package
+    inputs:
+      XppToolsPath: $(ToolsPath)
+      XppBinariesPath: $(Build.BinariesDirectory)
+      XppBinariesSearch: '*'
+      DeployablePackagePath: $(Build.ArtifactStagingDirectory)\CONRelease-$(Build.BuildNumber).zip
+
+  - task: PublishBuildArtifacts@1
+    displayName: Publish deployable package
+    inputs:
+      PathtoPublish: $(Build.ArtifactStagingDirectory)
+      ArtifactName: Packages

@@ -1,0 +1,58 @@
+# Synthetic sample: a made-up Azure DevOps build log for the Contoso models. Not from a real system.
+# The message wording is illustrative and may differ from a real X++ compiler.
+2026-11-28T09:12:40.1021337Z ##[section]Starting: Install NuGet packages
+2026-11-28T09:12:41.5531002Z Installing Microsoft.Dynamics.AX.Platform.CompilerPackage 7.0.7690.30.
+2026-11-28T09:12:58.0012231Z Installing Microsoft.Dynamics.AX.Platform.DevALM.BuildXpp 7.0.7690.30.
+2026-11-28T09:13:20.4410983Z Installing Microsoft.Dynamics.AX.Application1.DevALM.BuildXpp 10.0.2177.40.
+2026-11-28T09:13:41.9020114Z Installing Microsoft.Dynamics.AX.Application2.DevALM.BuildXpp 10.0.2177.40.
+2026-11-28T09:14:02.6603918Z Installing Microsoft.Dynamics.AX.ApplicationSuite.DevALM.BuildXpp 10.0.2177.40.
+2026-11-28T09:14:03.0012009Z ##[section]Finishing: Install NuGet packages
+2026-11-28T09:14:03.2219940Z ##[section]Starting: Update model versions
+2026-11-28T09:14:04.1100023Z Updated ContosoCommon to version 2026.11.0.412
+2026-11-28T09:14:04.1210931Z Updated ContosoWarehouse to version 2026.11.0.412
+2026-11-28T09:14:04.1300918Z Updated ContosoSales to version 2026.11.0.412
+2026-11-28T09:14:04.2299103Z ##[section]Finishing: Update model versions
+2026-11-28T09:14:04.5010021Z ##[section]Starting: Build solution
+2026-11-28T09:14:05.0011845Z Build started 28/11/2026 09:14:05.
+2026-11-28T09:14:05.4120330Z Project "C:\a\1\s\Projects\ContosoAll.sln" on node 1 (default targets).
+2026-11-28T09:14:06.7739102Z ValidateSolutionConfiguration:
+2026-11-28T09:14:06.7740021Z   Building solution configuration "Debug|Any CPU".
+2026-11-28T09:14:09.1022019Z Project "C:\a\1\s\Projects\ContosoCommon\ContosoCommon.rnrproj" (2) is building.
+2026-11-28T09:14:09.1100223Z   Package ContosoCommon. Module references: ApplicationPlatform, ApplicationFoundation, ApplicationSuite
+2026-11-28T09:15:12.4410021Z   Compiling package ContosoCommon: 38 elements.
+2026-11-28T09:15:40.9012211Z ##[warning]C:\a\1\s\Metadata\ContosoCommon\ContosoCommon\AxClass\CONNumberSeqHelper.xml(18,5): BP Rule: [BPUpgradeCodeToday] Use DateTimeUtil::getToday instead of today().
+2026-11-28T09:15:58.2210331Z   Package ContosoCommon compiled with 0 errors and 1 warning.
+2026-11-28T09:15:58.9901122Z Project "C:\a\1\s\Projects\ContosoWarehouse\ContosoWarehouse.rnrproj" (3) is building.
+2026-11-28T09:15:59.0012019Z   Package ContosoWarehouse. Module references: ApplicationPlatform, ApplicationFoundation, ApplicationSuite, ContosoCommon
+2026-11-28T09:17:02.3310092Z   Compiling package ContosoWarehouse: 211 elements.
+2026-11-28T09:17:44.1203391Z ##[warning]C:\a\1\s\Metadata\ContosoWarehouse\ContosoWarehouse\AxClass\CONWHSLabelService.xml(77,9): BP Rule: [BPParameterNotUsed] Parameter '_printerName' is not used.
+2026-11-28T09:18:21.6610209Z ##[warning]C:\a\1\s\Metadata\ContosoWarehouse\ContosoWarehouse\AxForm\CONWHSLabelPrinterSetup.xml(1,1): BP Rule: [BPErrorFormControlPatternUnspecified] Form control pattern is not specified.
+2026-11-28T09:18:52.0091103Z   Package ContosoWarehouse compiled with 0 errors and 2 warnings.
+2026-11-28T09:18:52.5512220Z Project "C:\a\1\s\Projects\ContosoSales\ContosoSales.rnrproj" (4) is building.
+2026-11-28T09:18:52.5601922Z   Package ContosoSales. Module references: ApplicationPlatform, ApplicationFoundation, ApplicationSuite, ContosoCommon
+2026-11-28T09:19:40.1102033Z   Compiling package ContosoSales: 164 elements.
+2026-11-28T09:20:03.7720110Z ##[warning]C:\a\1\s\Metadata\ContosoSales\ContosoSales\AxClass\CONCreditReviewService.xml(52,13): BP Rule: [BPCheckSelectForUpdate] Record is selected for update but not updated.
+2026-11-28T09:20:11.4410293Z ##[error]C:\a\1\s\Metadata\ContosoSales\ContosoSales\AxClass\CONShipmentLabelBuilder.xml(31,9): Error: The name 'CONWHSLabelService' does not denote a class, a table, or an extended data type.
+2026-11-28T09:20:11.4421002Z ##[error]C:\a\1\s\Metadata\ContosoSales\ContosoSales\AxClass\CONShipmentLabelBuilder.xml(31,28): Error: Variable 'labelService' is not declared.
+2026-11-28T09:20:11.4430391Z ##[error]C:\a\1\s\Metadata\ContosoSales\ContosoSales\AxClass\CONShipmentLabelBuilder.xml(44,13): Error: Variable 'labelService' is not declared.
+2026-11-28T09:20:11.4441220Z ##[error]C:\a\1\s\Metadata\ContosoSales\ContosoSales\AxClass\CONShipmentLabelBuilder.xml(44,26): Error: The method 'printLabel' is not found on type 'CONShipmentLabelBuilder'.
+2026-11-28T09:20:11.4450339Z ##[error]C:\a\1\s\Metadata\ContosoSales\ContosoSales\AxClass\CONShipmentLabelBuilder.xml(58,17): Error: Variable 'labelService' is not declared.
+2026-11-28T09:20:12.0091020Z ##[warning]C:\a\1\s\Metadata\ContosoSales\ContosoSales\AxForm\CONCustCreditReview.xml(1,1): BP Rule: [BPErrorFormControlPatternUnspecified] Form control pattern is not specified.
+2026-11-28T09:20:19.7710092Z ##[error]C:\a\1\s\Metadata\ContosoSales\ContosoSales\AxClass\SalesFormLetter_CONSales_Extension.xml(22,13): Error: The method 'buildShipmentLabel' is not found on type 'CONShipmentLabelBuilder'.
+2026-11-28T09:20:31.1002219Z   Package ContosoSales compiled with 6 errors and 2 warnings.
+2026-11-28T09:20:31.2210093Z   Compilation of package ContosoSales failed. Assemblies were not generated.
+2026-11-28T09:20:31.2299401Z ##[error]C:\a\1\s\Projects\ContosoSales\ContosoSales.rnrproj(0,0): Error MSB4181: The "CompileXpp" task returned false but did not log an error.
+2026-11-28T09:20:31.9010022Z Done Building Project "C:\a\1\s\Projects\ContosoSales\ContosoSales.rnrproj" (default targets) -- FAILED.
+2026-11-28T09:20:32.0010334Z Done Building Project "C:\a\1\s\Projects\ContosoAll.sln" (default targets) -- FAILED.
+2026-11-28T09:20:32.0029991Z
+2026-11-28T09:20:32.0031002Z Build FAILED.
+2026-11-28T09:20:32.0040219Z     5 Warning(s)
+2026-11-28T09:20:32.0041902Z     7 Error(s)
+2026-11-28T09:20:32.0050110Z
+2026-11-28T09:20:32.0051993Z Time Elapsed 00:06:27.00
+2026-11-28T09:20:32.1102201Z ##[error]Process 'msbuild.exe' exited with code '1'.
+2026-11-28T09:20:32.1210092Z ##[section]Finishing: Build solution
+2026-11-28T09:20:32.2201193Z ##[section]Starting: Create deployable package
+2026-11-28T09:20:32.2210029Z ##[warning]Skipping task: a previous step failed.
+2026-11-28T09:20:32.3301002Z ##[section]Finishing: Create deployable package
+2026-11-28T09:20:32.4410029Z ##[error]Build failed. No deployable package was published.

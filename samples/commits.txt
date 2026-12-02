@@ -1,0 +1,16 @@
+# Synthetic sample: made-up Contoso commits, not from a real system.
+# Output of: git log --oneline 2026.10..2026.11
+e41a9c7 (tag: 2026.11) Merge PR 418: Swedish label translations for credit review
+b7d20f3 CON-2251 Swedish translations for credit review labels (label file only)
+93c5e18 Merge PR 415: Credit review batch rework
+4fa61b2 CON-2240 Credit review batch: replace parmDaysBack with parmFromDate, add parmIncludeBlocked to CONCreditReviewContract
+2c9e7d0 CON-2240 CONCreditReviewService: use from date, skip blocked customers unless parmIncludeBlocked
+8d1f4a5 Merge PR 411: Credit limit entity and unique index
+61be0c9 CON-2231 Add unique index CustAccountIdx (CustAccount) to CONCustCreditLimit, one limit per customer per company
+a03f7e2 CON-2233 CONCustCreditLimitEntity: add RiskScore, remove obsolete LegacyRating field, regenerate staging table
+5d8c311 CON-2233 Entity privilege CONCustCreditLimitEntityMaintain: grant Delete
+7e2b904 Merge PR 409: Customer credit review workspace
+c4a7e66 CON-2228 New form CONCustCreditReview with menu item, privilege, duty and role CONCreditController
+19f0b3d CON-2228 CustTable extension: add CONCreditRiskScore and CONLastReviewDate; new EDT CONCreditRiskScore
+a8e5f21 CON-2229 SalesTable extension: show credit risk score on sales order header
+6b31d08 CON-2230 ContosoSales descriptor: add module reference to ContosoCommon for number sequence helper

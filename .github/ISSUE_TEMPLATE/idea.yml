@@ -1,0 +1,43 @@
+name: Idea
+description: A change type, build failure or deployment failure the skill should know about.
+title: "[Idea] "
+labels: ["idea"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - What a change means at deployment
+        - Build failure
+        - Deployment failure
+        - Release notes or pull request summaries
+        - Branching, pipelines or the Unified Developer Experience
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: One or two sentences, for example "Flag a changed configuration key on a table as needing an entity list refresh".
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: What goes wrong in a release when nobody knows this.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: A small example
+      description: A made-up file list, commit list or log lines. No customer names, environment names or secrets.
+      render: text
+  - type: input
+    id: source
+    attributes:
+      label: Microsoft Learn link
+      description: If there is a page that confirms it.

@@ -1,0 +1,10 @@
+{
+  "name": "d365fo-alm-assistant",
+  "description": "An AI skill for Dynamics 365 Finance and Supply Chain Management X++ teams: what changed between releases, pull request summaries, release notes in business language, why a build or deployment failed, and what a change means at deployment.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Nurlin Aberra"
+  },
+  "license": "MIT",
+  "keywords": ["dynamics-365", "finance-and-operations", "d365fo", "x++", "alm", "release-notes", "azure-devops"]
+}

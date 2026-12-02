@@ -1,0 +1,27 @@
+# Synthetic sample: a made-up package deployment log from a Contoso sandbox. Not from a real system.
+# Shortened. It mixes the runbook output with lines from DBSync.log, as a person might paste them.
+[2026-12-01 21:02:11] Runbook: contoso-sandbox-uat, package CONRelease-2026.11.0.412
+[2026-12-01 21:02:11] Step 1: PreServicing: download files and slipstream tools ... Completed
+[2026-12-01 21:09:40] Step 2: Generate runbook ... Completed
+[2026-12-01 21:11:02] Step 7: Stop AOS service ... Completed
+[2026-12-01 21:14:55] Step 12: Update AOS service: replace ContosoCommon, ContosoWarehouse, ContosoSales ... Completed
+[2026-12-01 21:31:18] Step 15: GlobalUpdate script for service model: AOSService ... Started
+[2026-12-01 21:31:20] DBSync: Starting full database synchronization.
+[2026-12-01 21:31:22] DBSync: Synchronizing 3 changed packages: ContosoCommon, ContosoWarehouse, ContosoSales
+[2026-12-01 21:33:05] DBSync: Table CUSTTABLE: adding field CONCREDITRISKSCORE ... done
+[2026-12-01 21:33:06] DBSync: Table CUSTTABLE: adding field CONLASTREVIEWDATE ... done
+[2026-12-01 21:33:40] DBSync: Table CONCUSTCREDITLIMITSTAGING: dropping field LEGACYRATING ... done
+[2026-12-01 21:33:41] DBSync: Table CONCUSTCREDITLIMITSTAGING: adding field RISKSCORE ... done
+[2026-12-01 21:34:02] DBSync: Table CONCUSTCREDITLIMIT: creating index CUSTACCOUNTIDX (unique) ...
+[2026-12-01 21:34:03] DBSync: Table Sync Failed for Table: CONCUSTCREDITLIMIT. Exception: System.Data.SqlClient.SqlException (0x80131904): The CREATE UNIQUE INDEX statement terminated because a duplicate key was found for the object name 'dbo.CONCUSTCREDITLIMIT' and the index name 'I_104522CUSTACCOUNTIDX'. The duplicate key value is (usmf, US-004, 5637144576).
+[2026-12-01 21:34:03] DBSync:    at Microsoft.Dynamics.AX.Data.Management.Sync.TableSyncHelper.CreateIndex(...)
+[2026-12-01 21:34:03] DBSync:    at Microsoft.Dynamics.AX.Data.Management.Sync.SyncEngine.SyncTable(...)
+[2026-12-01 21:34:04] DBSync: Statement: CREATE UNIQUE NONCLUSTERED INDEX I_104522CUSTACCOUNTIDX ON DBO.CONCUSTCREDITLIMIT (DATAAREAID, CUSTACCOUNT, PARTITION)
+[2026-12-01 21:34:10] DBSync: Continuing with remaining tables.
+[2026-12-01 21:36:48] DBSync: Views: 1,204 synchronized.
+[2026-12-01 21:37:15] DBSync: Error: Data entity CONCUSTCREDITLIMITENTITY could not be synchronized because table CONCUSTCREDITLIMIT is not in sync.
+[2026-12-01 21:37:16] DBSync: Error: Sync failed with 2 error(s). See DBSync.err for details.
+[2026-12-01 21:37:16] DBSync: Exception: Microsoft.Dynamics.AX.Deployment.Setup.SyncFailedException: Database synchronization failed.
+[2026-12-01 21:37:18] Step 15: GlobalUpdate script for service model: AOSService ... Failed
+[2026-12-01 21:37:18] Error: The step failed. Exit code 1.
+[2026-12-01 21:37:19] Servicing status: Failed. Select Resume, Rerun step or Abort.

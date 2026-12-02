@@ -1,0 +1,14 @@
+{
+  "name": "d365fo-alm-assistant",
+  "description": "Free AI help with releases, builds and deployments for Dynamics 365 F&O X++ teams.",
+  "owner": {
+    "name": "Nurlin Aberra"
+  },
+  "plugins": [
+    {
+      "name": "d365fo-alm-assistant",
+      "source": "./",
+      "description": "Explains what changed between releases, drafts release notes, finds why an X++ build or deployment failed, and lists what deploying a change needs."
+    }
+  ]
+}
